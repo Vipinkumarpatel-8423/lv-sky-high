@@ -7,7 +7,6 @@ import { useEffect, useState } from "react";
 import { FaInstagramSquare } from "react-icons/fa";
 import { FaFacebook } from "react-icons/fa";
 
-
 interface NavbarProps {
   onMenuClick: () => void;
 }
@@ -41,32 +40,30 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
   //   };
   // }, []);
 
+  useEffect(() => {
+    let lastScrollY = window.scrollY;
 
-useEffect(() => {
-  let lastScrollY = window.scrollY;
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
 
-  const handleScroll = () => {
-    const currentScrollY = window.scrollY;
+      if (currentScrollY > lastScrollY) {
+        // Scrolling down
+        setIsScrollingUp(false);
+      } else if (currentScrollY < lastScrollY) {
+        // Scrolling up
+        setIsScrollingUp(currentScrollY <= 20);
+      }
 
-    if (currentScrollY > lastScrollY) {
-      // Scrolling down
-      setIsScrollingUp(false);
-    } else if (currentScrollY < lastScrollY) {
-      // Scrolling up
-      setIsScrollingUp(currentScrollY <= 20);
-    }
+      setScrollY(currentScrollY);
+      lastScrollY = currentScrollY;
+    };
 
-    setScrollY(currentScrollY);
-    lastScrollY = currentScrollY;
-  };
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
-  window.addEventListener("scroll", handleScroll, { passive: true });
-
-  return () => {
-    window.removeEventListener("scroll", handleScroll);
-  };
-}, []);
-
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   /*
    * Compact navbar:
@@ -121,7 +118,11 @@ useEffect(() => {
 
               {/* Social */}
               <div className="flex items-center gap-5 font-semibold">
-                <a href="https://www.facebook.com/share/1H1uyiFRhZ/" target="_blank" aria-label="Facebook">
+                <a
+                  href="https://www.facebook.com/share/1H1uyiFRhZ/"
+                  target="_blank"
+                  aria-label="Facebook"
+                >
                   <FaFacebook size={20} />
                 </a>
 
@@ -132,11 +133,13 @@ useEffect(() => {
                   in
                 </a> */}
 
-                <a href="https://www.instagram.com/lv_sky_high/" target="_blank" aria-label="Instagram">
+                <a
+                  href="https://www.instagram.com/lv_sky_high/"
+                  target="_blank"
+                  aria-label="Instagram"
+                >
                   <FaInstagramSquare size={20} />
                 </a>
-
-               
               </div>
             </div>
           </div>
@@ -157,23 +160,23 @@ useEffect(() => {
             "
           >
             {/* Logo */}
-             <Link
-      href="/"
-      className="flex shrink-0 items-center"
-      aria-label="LV SKY HIGH Home"
-    >
-      <img
-        src="/images/logo/lv-sky-high-logo.png"
-        alt="LV SKY HIGH - Travel The World"
-        width={150}
-        height={110}
-        // priority
-        className="h-auto w-[140px] object-contain sm:w-[160px]"
-      />
-    </Link>
+            <Link
+              href="/"
+              className="flex shrink-0 items-center"
+              aria-label="LV SKY HIGH Home"
+            >
+              <img
+                src="/images/logo/lv-sky-high-logo.png"
+                alt="LV SKY HIGH - Travel The World"
+                width={150}
+                height={110}
+                // priority
+                className="h-auto w-[140px] object-contain sm:w-[160px]"
+              />
+            </Link>
 
             {/* Logo */}
-{/* <Link href="/" className="flex items-center">
+            {/* <Link href="/" className="flex items-center">
   <Image
     src="/images/logo/lv-sky-high-logo.png"
     alt="LV SKY HIGH"
@@ -200,15 +203,13 @@ useEffect(() => {
                 Destinations
               </Link> */}
 
-               <Link
+              <Link
                 href="/india-tours"
                 className="flex items-center gap-1 text-[15px] font-medium text-dark transition hover:text-primary"
               >
-                 India Tours
+                India Tours
                 {/* <ChevronDown size={16} /> */}
               </Link>
-
-              
 
               <Link
                 href="/International"
@@ -385,9 +386,9 @@ useEffect(() => {
 
         {/* ================= STICKY MAIN NAVBAR ================= */}
 
-       <div className="border-b border-gray-100 bg-white">
-  <div
-    className="
+        <div className="border-b border-gray-100 bg-white">
+          <div
+            className="
       mx-auto
       flex
       h-[88px]
@@ -397,33 +398,33 @@ useEffect(() => {
       px-5
       lg:px-0
     "
-  >
-    {/* Logo */}
-    <Link
-      href="/"
-      className="flex shrink-0 items-center"
-      aria-label="LV SKY HIGH Home"
-    >
-      <img
-        src="/images/logo/lv-sky-high-logo.png"
-        alt="LV SKY HIGH - Travel The World"
-        width={170}
-        height={150}
-        // priority
-        className="h-auto w-[140px] object-contain sm:w-[160px]"
-      />
-    </Link>
+          >
+            {/* Logo */}
+            <Link
+              href="/"
+              className="flex shrink-0 items-center"
+              aria-label="LV SKY HIGH Home"
+            >
+              <img
+                src="/images/logo/lv-sky-high-logo.png"
+                alt="LV SKY HIGH - Travel The World"
+                width={170}
+                height={150}
+                // priority
+                className="h-auto w-[140px] object-contain sm:w-[160px]"
+              />
+            </Link>
 
-    {/* Desktop Navigation */}
-    <nav className="hidden items-center gap-9 lg:flex">
-      <Link
-        href="/"
-        className="text-[15px] font-medium text-dark transition hover:text-primary"
-      >
-        Home
-      </Link>
+            {/* Desktop Navigation */}
+            <nav className="hidden items-center gap-9 lg:flex">
+              <Link
+                href="/"
+                className="text-[15px] font-medium text-dark transition hover:text-primary"
+              >
+                Home
+              </Link>
 
-      {/* <Link
+              {/* <Link
         href="/destinations"
         className="flex items-center gap-1 text-[15px] font-medium text-dark transition hover:text-primary"
       >
@@ -431,46 +432,46 @@ useEffect(() => {
         
       </Link> */}
 
-       <Link
+              <Link
                 href="/india-tours"
                 className="flex items-center gap-1 text-[15px] font-medium text-dark transition hover:text-primary"
               >
-                 India Tours
+                India Tours
                 {/* <ChevronDown size={16} /> */}
               </Link>
 
-      <Link
-        href="/International"
-        className="text-[15px] font-medium text-dark transition hover:text-primary"
-      >
-        International
-      </Link>
+              <Link
+                href="/International"
+                className="text-[15px] font-medium text-dark transition hover:text-primary"
+              >
+                International
+              </Link>
 
-      <Link
-        href="/honeymoon"
-        className="text-[15px] font-medium text-dark transition hover:text-primary"
-      >
-        Honeymoon
-      </Link>
+              <Link
+                href="/honeymoon"
+                className="text-[15px] font-medium text-dark transition hover:text-primary"
+              >
+                Honeymoon
+              </Link>
 
-      <Link
-        href="/about"
-        className="text-[15px] font-medium text-dark transition hover:text-primary"
-      >
-        About
-      </Link>
+              <Link
+                href="/about"
+                className="text-[15px] font-medium text-dark transition hover:text-primary"
+              >
+                About
+              </Link>
 
-      <Link
-        href="/contact"
-        className="text-[15px] font-medium text-dark transition hover:text-primary"
-      >
-        Contact
-      </Link>
-    </nav>
+              <Link
+                href="/contact"
+                className="text-[15px] font-medium text-dark transition hover:text-primary"
+              >
+                Contact
+              </Link>
+            </nav>
 
-    {/* Buttons */}
-    <div className="flex items-center gap-4">
-      {/* <button
+            {/* Buttons */}
+            <div className="flex items-center gap-4">
+              {/* <button
         type="button"
         className="
           flex
@@ -491,10 +492,10 @@ useEffect(() => {
         <Search size={22} strokeWidth={1.8} />
       </button> */}
 
-      <button
-        type="button"
-        onClick={onMenuClick}
-        className="
+              <button
+                type="button"
+                onClick={onMenuClick}
+                className="
           flex
           h-[50px]
           w-[50px]
@@ -508,13 +509,13 @@ useEffect(() => {
           hover:border-secondary
           hover:text-secondary
         "
-        aria-label="Open menu"
-      >
-        <Menu size={25} strokeWidth={1.8} />
-      </button>
-    </div>
-  </div>
-</div>
+                aria-label="Open menu"
+              >
+                <Menu size={25} strokeWidth={1.8} />
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </>
   );

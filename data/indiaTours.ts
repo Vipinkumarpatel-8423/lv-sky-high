@@ -466,95 +466,220 @@ export const destinationDetails: DestinationInfo[] = [
     ],
   },
 
-  {
-    slug: "goa",
-    name: "Goa",
-    image: "/images/india-tours/goa.jpg",
-    heroTitle: "Explore the Beaches of Goa",
-    heroDescription:
-      "Plan a Goa holiday with beautiful beaches, coastal scenery, local experiences and relaxing stays.",
-    whyVisit:
-      "Goa offers beach escapes, heritage attractions, local cuisine and leisure experiences. The right itinerary depends on your interests and trip length.",
-    bestTime:
-      "November to February is popular for beach holidays. Weather and seasonal conditions should be checked before booking.",
-    idealDuration:
-      "A 3–5 night stay is a practical starting point for selected North Goa and South Goa experiences.",
-    howToReach:
-      "Goa is accessible by air, rail and road. Choose the arrival airport or railway station according to your itinerary.",
-    packageCount: 7,
-    honeymoonText:
-      "Plan a relaxed couple's escape with beach time and selected local experiences.",
-    familyText:
-      "Family trips can include suitable beaches, sightseeing and comfortable travel times.",
-    groupText:
-      "Group holidays can be tailored around accommodation, transport and shared activities.",
-    packages: [
-      {
-        id: "goa-beach-escape",
-        title: "Goa Beach Holiday",
-        duration: "4 Nights / 5 Days",
-        places: ["North Goa", "South Goa"],
-        description:
-          "A beach-focused Goa holiday with time for sightseeing and leisure.",
-        itinerary: [
-          {
-            day: 1,
-            title: "Arrival in Goa",
-            description:
-              "Arrive, transfer to your accommodation and enjoy free time.",
-          },
-          {
-            day: 2,
-            title: "North Goa",
-            description: "Explore selected beaches and local attractions.",
-          },
-          {
-            day: 3,
-            title: "South Goa",
-            description:
-              "Discover coastal scenery and selected sightseeing locations.",
-          },
-          {
-            day: 4,
-            title: "Leisure Day",
-            description: "Enjoy free time or optional activities.",
-          },
-          {
-            day: 5,
-            title: "Departure",
-            description: "Check out and transfer for your onward journey.",
-          },
-        ],
-        inclusions: [
-          "Accommodation as confirmed",
-          "Specified transfers",
-          "Meals listed in the booking",
-        ],
-        exclusions: [
-          "Flights or train tickets unless specified",
-          "Personal expenses",
-          "Optional activities and unlisted entry fees",
-        ],
-      },
-    ],
-    faqs: [
-      {
-        question: "How many days are enough for Goa?",
-        answer:
-          "Three to five nights can work well for a first visit. Choose a longer stay if you want a more relaxed itinerary.",
-      },
-      {
-        question: "Can North Goa and South Goa be combined?",
-        answer:
-          "Yes. The itinerary can include both areas depending on your stay duration and transport arrangements.",
-      },
-      {
-        question: "Can I customise a Goa holiday?",
-        answer:
-          "Yes, you can request changes according to your travel dates, budget and interests.",
-      },
-    ],
-  },
+  // {
+  //   slug: "goa",
+  //   name: "Goa",
+  //   image: "/images/india-tours/goa.jpg",
+  //   heroTitle: "Explore the Beaches of Goa",
+  //   heroDescription:
+  //     "Plan a Goa holiday with beautiful beaches, coastal scenery, local experiences and relaxing stays.",
+  //   whyVisit:
+  //     "Goa offers beach escapes, heritage attractions, local cuisine and leisure experiences. The right itinerary depends on your interests and trip length.",
+  //   bestTime:
+  //     "November to February is popular for beach holidays. Weather and seasonal conditions should be checked before booking.",
+  //   idealDuration:
+  //     "A 3–5 night stay is a practical starting point for selected North Goa and South Goa experiences.",
+  //   howToReach:
+  //     "Goa is accessible by air, rail and road. Choose the arrival airport or railway station according to your itinerary.",
+  //   packageCount: 7,
+  //   honeymoonText:
+  //     "Plan a relaxed couple's escape with beach time and selected local experiences.",
+  //   familyText:
+  //     "Family trips can include suitable beaches, sightseeing and comfortable travel times.",
+  //   groupText:
+  //     "Group holidays can be tailored around accommodation, transport and shared activities.",
+  //   packages: [
+  //     {
+  //       id: "goa-beach-escape",
+  //       title: "Goa Beach Holiday",
+  //       duration: "4 Nights / 5 Days",
+  //       places: ["North Goa", "South Goa"],
+  //       description:
+  //         "A beach-focused Goa holiday with time for sightseeing and leisure.",
+  //       itinerary: [
+  //         {
+  //           day: 1,
+  //           title: "Arrival in Goa",
+  //           description:
+  //             "Arrive, transfer to your accommodation and enjoy free time.",
+  //         },
+  //         {
+  //           day: 2,
+  //           title: "North Goa",
+  //           description: "Explore selected beaches and local attractions.",
+  //         },
+  //         {
+  //           day: 3,
+  //           title: "South Goa",
+  //           description:
+  //             "Discover coastal scenery and selected sightseeing locations.",
+  //         },
+  //         {
+  //           day: 4,
+  //           title: "Leisure Day",
+  //           description: "Enjoy free time or optional activities.",
+  //         },
+  //         {
+  //           day: 5,
+  //           title: "Departure",
+  //           description: "Check out and transfer for your onward journey.",
+  //         },
+  //       ],
+  //       inclusions: [
+  //         "Accommodation as confirmed",
+  //         "Specified transfers",
+  //         "Meals listed in the booking",
+  //       ],
+  //       exclusions: [
+  //         "Flights or train tickets unless specified",
+  //         "Personal expenses",
+  //         "Optional activities and unlisted entry fees",
+  //       ],
+  //     },
+  //   ],
+  //   faqs: [
+  //     {
+  //       question: "How many days are enough for Goa?",
+  //       answer:
+  //         "Three to five nights can work well for a first visit. Choose a longer stay if you want a more relaxed itinerary.",
+  //     },
+  //     {
+  //       question: "Can North Goa and South Goa be combined?",
+  //       answer:
+  //         "Yes. The itinerary can include both areas depending on your stay duration and transport arrangements.",
+  //     },
+  //     {
+  //       question: "Can I customise a Goa holiday?",
+  //       answer:
+  //         "Yes, you can request changes according to your travel dates, budget and interests.",
+  //     },
+  //   ],
+  // },
+
+
+{
+  slug: "goa",
+  name: "Goa",
+  image: "/images/india-tours/goa.jpg",
+
+  heroTitle: "Explore the Beaches of Goa",
+
+  heroDescription:
+    "Enjoy a memorable Goa holiday with beautiful beaches, North and South Goa sightseeing, comfortable hotel stays and relaxing experiences.",
+
+  whyVisit:
+    "Goa offers beautiful beaches, Portuguese heritage, historic churches, temples, local experiences and exciting coastal attractions. Explore the best of North and South Goa during your holiday.",
+
+  bestTime:
+    "November to February is popular for Goa holidays. Weather and seasonal conditions should be checked before booking.",
+
+  idealDuration:
+    "A 3 Nights / 4 Days Goa package is ideal for exploring popular North Goa and South Goa attractions.",
+
+  howToReach:
+    "Goa is accessible by air, rail and road. Pickup and drop facilities are available from Goa Airport, Railway Station or Thivim, as per booking arrangements.",
+
+  packageCount: 1,
+
+  honeymoonText:
+    "Enjoy a relaxing Goa escape with beautiful beaches, romantic surroundings and memorable sightseeing experiences.",
+
+  familyText:
+    "Explore Goa with your family through comfortable accommodation, beach visits and popular sightseeing attractions.",
+
+  groupText:
+    "Enjoy a Goa group holiday with hotel accommodation, sightseeing arrangements and shared travel experiences.",
+
+  packages: [
+    {
+      id: "goa-3-nights-4-days",
+      title: "Goa Package – 3 Nights / 4 Days",
+      duration: "3 Nights / 4 Days",
+      places: ["North Goa", "South Goa"],
+
+      description:
+        "Explore the best of Goa with a 3 Nights / 4 Days holiday package featuring hotel accommodation, daily breakfast and dinner, North Goa sightseeing and South Goa sightseeing.",
+
+      // price: 9000,
+      // priceLabel: "₹9,000 Per Person",
+
+      itinerary: [
+        {
+          day: 1,
+          title: "Arrival at Goa & Leisure",
+          description:
+            "On arrival at Goa Airport, Bus Stop or Railway Station, meet our cab representative and transfer to your pre-booked hotel. Complete your check-in and relax. You can explore nearby places at your own expense or enjoy the hotel's swimming pool. Overnight stay at the hotel. Standard hotel check-in time is 2:00 PM. Early check-in is subject to room availability and additional charges as per hotel policy.",
+        },
+        {
+          day: 2,
+          title: "North Goa Sightseeing",
+          description:
+            "After breakfast, head out to explore North Goa. Visit Chapora Fort, Coco Beach, Calangute Beach, Baga Beach, Anjuna Beach, Fort Aguada and Snow Park. Return to the hotel after sightseeing for an overnight stay. Entry tickets are not included in the tour cost. Sightseeing time: 10:00 AM to 6:00 PM.",
+        },
+        {
+          day: 3,
+          title: "South Goa Sightseeing",
+          description:
+            "After breakfast, explore the beautiful attractions of South Goa. Visit Mangeshi Temple, Balaji Temple, Basilica of Bom Jesus, Old Lady Church, Dona Paula, Spice Farm and enjoy a Mandovi River sunset cruise. Return to the hotel for an overnight stay. Entry tickets are not included in the tour cost. Sightseeing time: 10:00 AM to 6:00 PM.",
+        },
+        {
+          day: 4,
+          title: "Departure from Goa",
+          description:
+            "After breakfast, get ready and check out from the hotel. Our cab representative will transfer you to Goa Airport, Bus Stop or Railway Station for your onward journey. Standard hotel checkout time is 11:00 AM. Late checkout is subject to room availability and additional charges as per hotel policy.",
+        },
+      ],
+
+      inclusions: [
+        "Non-alcoholic welcome drink on arrival",
+        "03 nights accommodation in a 3-star property",
+        "Pickup and drop from Goa Airport / Railway Station / Thivim",
+        "One full day North Goa sightseeing",
+        "One full day South Goa sightseeing",
+        "Daily breakfast and dinner",
+        "Free Wi-Fi",
+        "Casino entry free",
+      ],
+
+      exclusions: [
+        "Water sports: Scuba Diving, Jet Ski, Banana Ride, Bumper Ride, Speed Boat Ride, Parasailing, Flyboarding and Snorkelling",
+        "Bike rental",
+        "Dolphin trip",
+        "Boat cruise (1 hour)",
+        "Monument entrance fees and camera fees",
+      ],
+    },
+  ],
+
+  faqs: [
+    {
+      question: "What is included in the Goa 3 Nights / 4 Days package?",
+      answer:
+        "The package includes 3 nights of accommodation in a 3-star property, daily breakfast and dinner, a welcome drink, North Goa sightseeing, South Goa sightseeing and specified pickup and drop arrangements.",
+    },
+    {
+      question: "Which places are covered in North Goa sightseeing?",
+      answer:
+        "North Goa sightseeing includes Chapora Fort, Coco Beach, Calangute Beach, Baga Beach, Anjuna Beach, Fort Aguada and Snow Park.",
+    },
+    {
+      question: "Which places are covered in South Goa sightseeing?",
+      answer:
+        "South Goa sightseeing includes Mangeshi Temple, Balaji Temple, Basilica of Bom Jesus, Old Lady Church, Dona Paula, Spice Farm and Mandovi River sunset cruise.",
+    },
+    {
+      question: "What is the price of the Goa package?",
+      answer:
+        "The package price is ₹9,000 per person. Please contact LV Sky High to confirm availability and final booking details.",
+    },
+    {
+      question: "Are water sports and entry tickets included?",
+      answer:
+        "No. Water sports, monument entrance fees, camera fees, bike rental, dolphin trips and the one-hour boat cruise are excluded from the package.",
+    },
+  ],
+},
+
 
   {
     slug: "himachal-pradesh",

@@ -1,12 +1,31 @@
 
 import { internationalDestinations } from "./international";
 
+
+export type PackageItinerary = {
+  day: number;
+  title: string;
+  description: string;
+};
+
 export type HolidayPackage = {
   id: string;
   title: string;
   duration: string;
   description: string;
-  highlights: string[];
+
+  // Optional package information
+  highlights?: string[];
+  coveredPlaces?: string[];
+
+  // Optional pricing
+  price?: number;
+  priceLabel?: string;
+
+  // Optional detailed package sections
+  itinerary?: PackageItinerary[];
+  inclusions?: string[];
+  exclusions?: string[];
 };
 
 export type DestinationFAQItem = {
@@ -20,21 +39,46 @@ export type DestinationDetail = {
   title: string;
   image: string;
   description: string;
-  whyVisit: string;
-  bestTime: string;
-  duration: string;
-  howToReach: string;
-  packages: HolidayPackage[];
-  faqs: DestinationFAQItem[];
+
+  // Optional destination information
+  whyVisit?: string;
+  bestTime?: string;
+  duration?: string;
+  howToReach?: string;
+
+  // Optional destination sections
+  packages?: HolidayPackage[];
+  faqs?: DestinationFAQItem[];
+
+  // Optional travel categories
+  honeymoonText?: string;
+  familyText?: string;
+  groupText?: string;
 };
 
-const destinationContent: Record<
-  string,
-  Pick<
-    DestinationDetail,
-    "whyVisit" | "bestTime" | "duration" | "howToReach" | "packages" | "faqs"
-  >
-> = {
+
+// const destinationContent: Record<
+//   string,
+//   Pick<
+//     DestinationDetail,
+//     "whyVisit" | "bestTime" | "duration" | "howToReach" | "packages" | "faqs"
+//   >
+// > = {
+
+type DestinationContent = Pick<
+  DestinationDetail,
+  | "whyVisit"
+  | "bestTime"
+  | "duration"
+  | "howToReach"
+  | "packages"
+  | "faqs"
+  | "honeymoonText"
+  | "familyText"
+  | "groupText"
+>;
+
+const destinationContent: Record<string, DestinationContent> = {
   dubai: {
     whyVisit:
       "Dubai combines modern architecture, desert adventures, luxury shopping and family-friendly attractions. Explore Burj Khalifa, Dubai Mall, Palm Jumeirah and traditional souks.",
@@ -236,37 +280,185 @@ const destinationContent: Record<
     ],
   },
 
-  "sri-lanka": {
-    whyVisit:
-      "Sri Lanka offers cultural landmarks, scenic tea plantations, wildlife experiences and beautiful coastal destinations.",
-    bestTime:
-      "The ideal season depends on the region because weather patterns differ across the island.",
-    duration:
-      "5 to 8 days can cover several major attractions.",
-    howToReach:
-      "International flights connect India with Colombo, subject to schedules.",
-    packages: [
-      {
-        id: "sri-lanka-6d",
-        title: "Sri Lanka Scenic Discovery",
-        duration: "5 Nights / 6 Days",
-        description: "Explore culture, hill country and scenic landscapes.",
-        highlights: ["Kandy", "Ella", "Coastal Leisure"],
-      },
-    ],
-    faqs: [
-      {
-        question: "Can I combine beaches and hill stations?",
-        answer:
-          "Yes, a custom itinerary can include both coastal and hill-country destinations.",
-      },
-      {
-        question: "Is Sri Lanka suitable for family holidays?",
-        answer:
-          "Yes, it offers a variety of cultural, nature and leisure experiences.",
-      },
-    ],
-  },
+  // "sri-lanka": {
+  //   whyVisit:
+  //     "Sri Lanka offers cultural landmarks, scenic tea plantations, wildlife experiences and beautiful coastal destinations.",
+  //   bestTime:
+  //     "The ideal season depends on the region because weather patterns differ across the island.",
+  //   duration:
+  //     "5 to 8 days can cover several major attractions.",
+  //   howToReach:
+  //     "International flights connect India with Colombo, subject to schedules.",
+  //   packages: [
+  //     {
+  //       id: "sri-lanka-6d",
+  //       title: "Sri Lanka Scenic Discovery",
+  //       duration: "5 Nights / 6 Days",
+  //       description: "Explore culture, hill country and scenic landscapes.",
+  //       highlights: ["Kandy", "Ella", "Coastal Leisure"],
+  //     },
+  //   ],
+  //   faqs: [
+  //     {
+  //       question: "Can I combine beaches and hill stations?",
+  //       answer:
+  //         "Yes, a custom itinerary can include both coastal and hill-country destinations.",
+  //     },
+  //     {
+  //       question: "Is Sri Lanka suitable for family holidays?",
+  //       answer:
+  //         "Yes, it offers a variety of cultural, nature and leisure experiences.",
+  //     },
+  //   ],
+  // },
+
+
+"sri-lanka": {
+  whyVisit:
+    "Explore Sri Lanka's cultural heritage, scenic tea plantations, beautiful waterfalls, wildlife experiences and relaxing beaches. Discover Colombo, Kandy, Nuwara Eliya and Bentota in one memorable holiday.",
+
+  bestTime:
+    "The ideal travel season depends on the regions you plan to visit, as weather conditions vary across Sri Lanka. Check seasonal conditions before confirming your travel dates.",
+
+  duration:
+    "6 Nights / 7 Days is ideal for exploring Colombo, Kandy, Nuwara Eliya and Bentota with a combination of cultural sightseeing, hill-country experiences and coastal leisure.",
+
+  howToReach:
+    "Enjoy convenient round-trip Air India flights from Delhi to Colombo, subject to confirmed flight schedules. Airport assistance and transfers are included in the package.",
+
+  packages: [
+    {
+      id: "sri-lanka-6-nights-7-days",
+      title:
+        "Sri Lanka Holiday Package – 6 Nights / 7 Days with 4-Star Hotels & Flights",
+
+      duration: "6 Nights / 7 Days",
+
+      description:
+        "Discover Sri Lanka with a 7-day holiday covering Colombo, Kandy, Nuwara Eliya and Bentota. Enjoy round-trip Air India flights from Delhi, 4-star hotel accommodation, daily breakfast, private mini coach transfers and an English-speaking national guide.",
+
+      highlights: [
+        "Colombo City Tour",
+        "Pinnawala Elephant Experience",
+        "Kandy Cultural Show",
+        "Temple of the Tooth",
+        "Nuwara Eliya Tea Factory",
+        "Ramboda Falls",
+        "Sita Amman Temple",
+        "Bentota Beach",
+        "Madu River",
+        "Kosgoda Turtle Conservation Project",
+      ],
+
+      inclusions: [
+        "Round-trip Air India flights from Delhi",
+        "6 nights accommodation in 4-star hotels",
+        "1 night stay in Colombo",
+        "2 nights stay in Kandy",
+        "1 night stay in Nuwara Eliya",
+        "2 nights stay in Bentota",
+        "Daily breakfast at hotels",
+        "Arrival assistance and garland welcome",
+        "Mini coach transfers",
+        "English-speaking national guide",
+        "One 500 ml water bottle per person per day",
+        "Parking charges and highway tolls",
+        "Airport transfer on departure",
+        "All applicable Sri Lankan taxes",
+      ],
+
+      exclusions: [
+        "Entrance fees not specifically included in the package",
+        "All lunches and dinners",
+        "Visa charges",
+        "Video and camera permits",
+        "Water sports at Bentota",
+        "Shopping and personal expenses",
+        "Early check-in and late check-out charges",
+        "Meals outside the stated meal plan",
+      ],
+
+      itinerary: [
+        {
+          day: 1,
+          title: "Arrival in Colombo & City Tour",
+          description:
+            "Arrive at Colombo International Airport (CMB). As per the provided itinerary, Air India flight AI 283 arrives at 10:55. Receive a traditional welcome and airport assistance before transferring to your Colombo hotel by mini coach with an English-speaking national guide. Explore Galle Face Green, Old Parliament, Dutch Hospital Square, Red Mosque (Jami Ul Alfar), Pettah Market, Lotus Tower (entrance not included), Viharamahadevi Park, Town Hall, Lotus Theatre (window show), Independence Square, Gangaramaya Temple and Port City beach area. Shopping options include One Galle Face Mall, Colombo City Centre, Liberty Plaza, ODEL and Dutch Hospital precinct. Colombo nightlife is optional with one-way drop only. Overnight stay in Colombo.",
+        },
+        {
+          day: 2,
+          title: "Colombo to Kandy",
+          description:
+            "Enjoy breakfast at the hotel before transferring to Kandy. Visit Pinnawala Elephant Orphanage or the Happy Elephant Experience (entrance not included). En route, enjoy a complimentary visit to the Spice and Herbal Garden at Mawanella, where you can learn about cloves, pepper, ginger, nutmeg and cinnamon. Overnight stay in Kandy.",
+        },
+        {
+          day: 3,
+          title: "Kandy City Tour & Cultural Experience",
+          description:
+            "After breakfast, visit Dalada Maligawa, also known as the Temple of the Tooth, believed to house the left upper canine tooth of Lord Buddha (entrance not included). Explore Kandy city and visit the Peradeniya Royal Botanical Garden (entrance not included), known for its orchids, spices, medicinal plants and palms. Enjoy a Kandy Cultural Show and Gem Museum complimentary combined visit, featuring traditional Sri Lankan folk dances. Overnight stay in Kandy.",
+        },
+        {
+          day: 4,
+          title: "Kandy to Nuwara Eliya",
+          description:
+            "After breakfast, transfer to Nuwara Eliya. Visit the beautiful Ramboda Falls and enjoy a complimentary tea factory visit and experience. Continue with Nuwara Eliya city sightseeing, including Gregory Lake, where optional activities include boat rides, jet skiing and pedal boating, or enjoy a lakeside walk. Visit a strawberry plantation and enjoy a glass of fresh strawberries, followed by Victoria Park, the Race Course and the Golf Course. Overnight stay in Nuwara Eliya.",
+        },
+        {
+          day: 5,
+          title: "Nuwara Eliya to Bentota",
+          description:
+            "After breakfast, visit Sita Amman Temple and Hakgala Botanical Gardens, also known as Ashok Vatika, both associated with the Ramayana story (entrance not included). Transfer to Bentota via Kithulgala. White-water rafting at Kithulgala is optional and not included in the package. Enjoy the evening at leisure at your Bentota hotel. Overnight stay in Bentota.",
+        },
+        {
+          day: 6,
+          title: "Bentota Sightseeing & Leisure",
+          description:
+            "After breakfast, enjoy a Madu River journey and visit Cinnamon Island (entrance not included). The river features a cluster of small islands surrounded by mangroves. Continue to the Kosgoda Sea Turtle Conservation Project, which works to protect local turtle nesting sites (entrance not included). Water sports at Bentota are optional and chargeable separately. Overnight stay in Bentota.",
+        },
+        {
+          day: 7,
+          title: "Bentota to Colombo & Departure to Delhi",
+          description:
+            "Enjoy breakfast at the hotel and complete checkout. Transfer from Bentota to Bandaranaike International Airport, Colombo, with assistance from your national guide. As per the provided itinerary, Air India flight AI 278 departs Colombo at 17:05 and arrives in Delhi at 20:50. This marks the end of your memorable Sri Lanka holiday.",
+        },
+      ],
+    },
+  ],
+
+  faqs: [
+    {
+      question:
+        "What is included in the Sri Lanka 6 Nights / 7 Days package?",
+      answer:
+        "The package includes round-trip Air India flights from Delhi, 6 nights of 4-star hotel accommodation, daily breakfast, airport assistance, mini coach transfers, an English-speaking national guide, parking, highway tolls and applicable Sri Lankan taxes.",
+    },
+    {
+      question:
+        "Which destinations are covered in this Sri Lanka tour?",
+      answer:
+        "The itinerary covers Colombo, Kandy, Nuwara Eliya and Bentota, including cultural attractions, tea plantations, waterfalls and coastal experiences.",
+    },
+    {
+      question:
+        "Are international flights included in the package?",
+      answer:
+        "Yes. Round-trip Air India flights between Delhi and Colombo are included, subject to confirmed flight schedules.",
+    },
+    {
+      question:
+        "Are meals included in the Sri Lanka package?",
+      answer:
+        "Daily breakfast at the hotels is included. Lunches and dinners are not included in the package.",
+    },
+    {
+      question:
+        "Are sightseeing entrance fees and water sports included?",
+      answer:
+        "Entrance fees not specifically listed as included, Bentota water sports, optional activities and personal expenses are excluded and payable separately.",
+    },
+  ],
+},
+
 };
 
 export const internationalDetails: DestinationDetail[] =

@@ -369,57 +369,135 @@ export const honeymoonPackages: HoneymoonPackage[] = [
     exclusions: commonExclusions,
   },
 
-  {
-    id: "manali-volvo",
-    slug: "mesmerize-manali-volvo-tour",
-    title: "Mesmerize Manali Volvo Tour",
-    destination: "Manali",
-    duration: "5 Nights / 6 Days",
-    description:
-      "A Manali honeymoon package with Volvo coach travel.",
-    image: "/images/honeymoon/manali.jpg",
-    coveredPlaces: ["Manali", "Solang Valley", "Local Sightseeing"],
-    itinerary: [
-      {
-        day: 1,
-        title: "Volvo Journey",
-        description:
-          "Begin your overnight Volvo journey according to the confirmed departure schedule.",
-      },
-      {
-        day: 2,
-        title: "Arrival in Manali",
-        description:
-          "Arrive in Manali, check in to your accommodation and enjoy leisure time.",
-      },
-      {
-        day: 3,
-        title: "Manali Local Sightseeing",
-        description:
-          "Explore selected local attractions and scenic viewpoints.",
-      },
-      {
-        day: 4,
-        title: "Solang Valley Excursion",
-        description:
-          "Visit Solang Valley when accessible and according to local weather and road conditions.",
-      },
-      {
-        day: 5,
-        title: "Leisure and Return Journey",
-        description:
-          "Enjoy available leisure time before the scheduled return journey.",
-      },
-      {
-        day: 6,
-        title: "Arrival Back",
-        description:
-          "Complete your return journey according to the confirmed Volvo schedule.",
-      },
-    ],
-    inclusions: commonInclusions,
-    exclusions: commonExclusions,
-  },
+  // {
+  //   id: "manali-volvo",
+  //   slug: "mesmerize-manali-volvo-tour",
+  //   title: "Mesmerize Manali Volvo Tour",
+  //   destination: "Manali",
+  //   duration: "5 Nights / 6 Days",
+  //   description:
+  //     "A Manali honeymoon package with Volvo coach travel.",
+  //   image: "/images/honeymoon/manali.jpg",
+  //   coveredPlaces: ["Manali", "Solang Valley", "Local Sightseeing"],
+  //   itinerary: [
+  //     {
+  //       day: 1,
+  //       title: "Volvo Journey",
+  //       description:
+  //         "Begin your overnight Volvo journey according to the confirmed departure schedule.",
+  //     },
+  //     {
+  //       day: 2,
+  //       title: "Arrival in Manali",
+  //       description:
+  //         "Arrive in Manali, check in to your accommodation and enjoy leisure time.",
+  //     },
+  //     {
+  //       day: 3,
+  //       title: "Manali Local Sightseeing",
+  //       description:
+  //         "Explore selected local attractions and scenic viewpoints.",
+  //     },
+  //     {
+  //       day: 4,
+  //       title: "Solang Valley Excursion",
+  //       description:
+  //         "Visit Solang Valley when accessible and according to local weather and road conditions.",
+  //     },
+  //     {
+  //       day: 5,
+  //       title: "Leisure and Return Journey",
+  //       description:
+  //         "Enjoy available leisure time before the scheduled return journey.",
+  //     },
+  //     {
+  //       day: 6,
+  //       title: "Arrival Back",
+  //       description:
+  //         "Complete your return journey according to the confirmed Volvo schedule.",
+  //     },
+  //   ],
+  //   inclusions: commonInclusions,
+  //   exclusions: commonExclusions,
+  // },
+
+
+{
+  id: "manali-volvo",
+  slug: "mesmerize-manali-volvo-tour",
+  title: "Manali Volvo Package – 4 Nights / 5 Days",
+  destination: "Manali",
+  duration: "4 Nights / 5 Days",
+
+  description:
+    "Enjoy a memorable Manali Volvo tour from Chandigarh with return Volvo tickets, hotel accommodation, meals and private car sightseeing covering Rohtang Pass, Kullu, Manikaran, Solang Valley and local Manali attractions.",
+
+  image: "/images/honeymoon/manali.jpg",
+
+  coveredPlaces: [
+    "Manali",
+    "Rohtang Pass",
+    "Kullu",
+    "Manikaran",
+    "Solang Valley",
+    "Manali Local Sightseeing",
+  ],
+
+  itinerary: [
+    {
+      day: 1,
+      title: "Chandigarh to Manali – Volvo Journey",
+      description:
+        "Board your Volvo bus from Chandigarh for your overnight journey to Manali. Enjoy the scenic journey towards the beautiful mountains of Himachal Pradesh.",
+    },
+    {
+      day: 2,
+      title: "Arrival in Manali & Hotel Check-in",
+      description:
+        "On arrival at the Manali Volvo Stand, our car representative will pick you up and transfer you to your pre-booked hotel or resort. Complete your check-in, relax and enjoy the rest of the day at leisure.",
+    },
+    {
+      day: 3,
+      title: "Full Day Rohtang Pass Sightseeing",
+      description:
+        "Enjoy a full-day excursion to Rohtang Pass by Indica or Alto car. Explore the beautiful mountain scenery and enjoy the natural surroundings. Visit to Rohtang Pass is subject to permit availability, weather and road conditions.",
+    },
+    {
+      day: 4,
+      title: "Full Day Kullu & Manikaran Trip",
+      description:
+        "Enjoy a full-day sightseeing trip to Kullu and Manikaran by Indica or Alto car. Explore the scenic beauty of Kullu Valley and visit Manikaran before returning to your hotel.",
+    },
+    {
+      day: 5,
+      title: "Hotel Check-out & Local Manali Sightseeing",
+      description:
+        "Check out from your hotel or resort and proceed for half-day local Manali sightseeing by Indica or Alto car. After sightseeing, our representative will drop you at the Manali Volvo Stand for your return journey to Chandigarh.",
+    },
+    {
+      day: 6,
+      title: "Arrival at Chandigarh",
+      description:
+        "Reach Chandigarh after completing your return Volvo journey. This marks the end of your memorable Manali Volvo holiday.",
+    },
+  ],
+
+  inclusions: [
+    "Return Volvo tickets from Chandigarh to Manali – Chandigarh",
+    "Morning tea with breakfast and dinner",
+    "03 nights and 04 days hotel stay in the respective room",
+    "Welcome drink on arrival",
+    "Complimentary use of hotel recreational facilities",
+    "Full-day local Manali sightseeing by individual car",
+    "Full-day sightseeing of Solang Valley and Kullu Manikaran by individual car",
+    "All transfers and sightseeing by private car",
+    "All toll taxes, parking charges, driver charges and fuel costs",
+    "All applicable taxes",
+  ],
+
+  exclusions: commonExclusions,
+},
+
 
   {
     id: "shimla-volvo",
