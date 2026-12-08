@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   description:
     "Explore customized India and international tour packages with LV Sky High. Discover holiday, honeymoon, family and destination tours with personalized travel planning.",
 
-    keywords: [
+  keywords: [
     "Tour Operator in Zirakpur",
     "Travel Agency in Zirakpur",
     "India Tour Packages",
@@ -42,8 +42,21 @@ export const metadata: Metadata = {
     "Dubai Tour Package",
     "Bali Tour Package",
     "Singapore Tour Package",
+    "Manali tour package",
+    "Andaman tour package",
+    "Kerala tour package",
+    "Kashmir tour package",
+    "Dubai tour package",
+    "Bali tour package",
+    "Singapore Tour package",
+    "Srilanka Tour package",
+    "Manali volvo tour package",
+    "Group tour package",
+    "Educational tour package",
+    "Corporate tour package",
+    "School tour package",
+    "College tour package",
   ],
-
 
   alternates: {
     canonical: "/",
@@ -55,7 +68,6 @@ export const metadata: Metadata = {
   },
 };
 
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -64,7 +76,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={montserrat.variable}>
-         <Header />
+        <Header />
 
         <main>{children}</main>
 
